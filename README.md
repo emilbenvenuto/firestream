@@ -74,14 +74,6 @@ For your own deployment, create a key at [themoviedb.org/settings/api](https://w
 
 ## Architecture
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset=".github/assets/architecture-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset=".github/assets/architecture-light.svg" />
-  <img src=".github/assets/architecture-dark.svg" alt="FireStream architecture diagram" width="100%" />
-</picture>
-
-<br />
-
 <details>
 <summary>Show file map</summary>
 
