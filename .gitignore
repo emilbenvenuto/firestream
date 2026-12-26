@@ -1,0 +1,34 @@
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.Spotlight-V100
+.Trashes
+
+# Windows & Linux
+Thumbs.db
+Desktop.ini
+*~
+
+# Editors & IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+
+# Node / Cloudflare Wrangler
+node_modules/
+.wrangler/
+.dev.vars
+.mf/
+
+# Logs & temporary files
+*.log
+*.tmp
+*.bak

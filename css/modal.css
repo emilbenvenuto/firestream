@@ -1,0 +1,379 @@
+    /* ==========================================================================
+       NETFLIX GLASS MODAL / DETAIL DRAWER
+       ========================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(4, 5, 8, 0.85);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      z-index: 1100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      opacity: 0;
+      transition: opacity 0.35s ease;
+      overflow-y: auto;
+    }
+
+    .modal-backdrop.active {
+      display: flex;
+      opacity: 1;
+    }
+
+    .modal-dialog {
+      position: relative;
+      width: 100%;
+      max-width: 880px;
+      max-height: 90vh;
+      background: var(--glass-panel);
+      backdrop-filter: blur(32px);
+      -webkit-backdrop-filter: blur(32px);
+      border: 1px solid var(--glass-border-hover);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--glass-shadow);
+      overflow-y: auto;
+      overflow-x: hidden;
+      transform: scale(0.95) translateY(20px);
+      transition: transform 0.4s var(--ease-netflix);
+    }
+
+    .modal-backdrop.active .modal-dialog {
+      transform: scale(1) translateY(0);
+    }
+
+    .modal-close-btn {
+      position: absolute;
+      top: 18px;
+      right: 18px;
+      z-index: 50;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: rgba(10, 12, 18, 0.75);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--glass-border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      transition: all 0.2s;
+    }
+
+    .modal-close-btn:hover {
+      background: rgba(255, 255, 255, 0.15);
+      transform: scale(1.1);
+    }
+
+    .modal-close-btn svg { width: 17px; height: 17px; }
+
+    .modal-hero {
+      position: relative;
+      width: 100%;
+      height: 360px;
+      overflow: hidden;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.04) 0%, rgba(10, 12, 18, 0.95) 100%);
+    }
+
+    .modal-hero img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .modal-hero-vignette {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(7, 8, 11, 0.2) 0%, rgba(14, 16, 23, 0.6) 60%, var(--glass-panel) 100%);
+    }
+
+    .modal-hero-content {
+      position: absolute;
+      bottom: 24px;
+      left: 32px;
+      right: 32px;
+      z-index: 10;
+    }
+
+    .modal-title {
+      font-size: clamp(24px, 3.5vw, 40px);
+      font-weight: 900;
+      letter-spacing: -0.8px;
+      margin-bottom: 12px;
+    }
+
+    .modal-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .modal-body {
+      padding: 24px 32px 36px;
+    }
+
+    .modal-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 32px;
+      margin-bottom: 28px;
+    }
+
+    .modal-tagline {
+      font-size: 13px;
+      font-style: italic;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+
+    .modal-overview {
+      font-size: 14px;
+      line-height: 1.7;
+      color: rgba(255, 255, 255, 0.75);
+    }
+
+    .modal-meta-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .modal-meta-item strong {
+      color: rgba(255, 255, 255, 0.9);
+      display: block;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      margin-bottom: 4px;
+    }
+
+    .modal-genres {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .modal-genre-pill {
+      font-size: 11px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--glass-border);
+      color: var(--text-main);
+    }
+
+    /* Episodes Tab */
+    .seasons-section {
+      border-top: 1px solid var(--glass-border);
+      padding-top: 24px;
+      margin-top: 20px;
+    }
+
+    .seasons-nav {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      overflow-x: auto;
+      margin-bottom: 18px;
+      padding-bottom: 4px;
+      scrollbar-width: none;
+    }
+    .seasons-nav::-webkit-scrollbar { display: none; }
+
+    .season-btn {
+      flex: 0 0 auto;
+      height: 35px;
+      padding: 0 16px;
+      border-radius: var(--radius-full);
+      background: var(--glass-base);
+      border: 1px solid var(--glass-border);
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      transition: all 0.2s;
+    }
+
+    .season-btn:hover {
+      background: var(--glass-hover);
+      color: var(--text-main);
+    }
+
+    .season-btn.active {
+      background: rgba(255, 255, 255, 0.16);
+      color: #fff;
+      border-color: rgba(255, 255, 255, 0.3);
+    }
+
+    .episodes-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .episode-row {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 12px 16px;
+      border-radius: var(--radius-md);
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: all 0.25s;
+    }
+
+    .episode-row:hover {
+      background: rgba(255, 255, 255, 0.06);
+      border-color: var(--glass-border);
+      transform: translateX(4px);
+    }
+
+    .ep-number {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--text-sub);
+      width: 24px;
+      text-align: center;
+    }
+
+    .ep-thumb-box {
+      flex: 0 0 120px;
+      aspect-ratio: 16/9;
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      position: relative;
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    .ep-thumb-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .ep-play-hover {
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: opacity 0.2s;
+    }
+
+    .episode-row:hover .ep-play-hover { opacity: 1; }
+    .ep-play-hover svg { width: 22px; height: 22px; fill: #fff; }
+
+    .ep-details {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .ep-name-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 4px;
+    }
+
+    .ep-name {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .ep-time {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+
+    .ep-overview {
+      font-size: 12px;
+      line-height: 1.5;
+      color: var(--text-muted);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .glass-badge.unavailable {
+      color: #ff8a8a;
+      border-color: rgba(255, 95, 95, 0.35);
+      background: rgba(255, 71, 87, 0.14);
+      font-weight: 700;
+    }
+
+    .btn-liquid-disabled {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      height: 46px;
+      padding: 0 24px;
+      border-radius: var(--radius-full);
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: var(--text-muted);
+      font-size: 14px;
+      font-weight: 700;
+      cursor: not-allowed;
+      opacity: 0.72;
+    }
+
+    .episode-row.unavailable {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .episode-row.unavailable:hover {
+      background: rgba(255, 255, 255, 0.02);
+      border-color: transparent;
+      transform: none;
+    }
+
+    .episode-row.unavailable .ep-play-hover {
+      display: none;
+    }
+
+    .ep-status-pill {
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(255, 71, 87, 0.16);
+      border: 1px solid rgba(255, 95, 95, 0.32);
+      color: #ff8a8a;
+      flex-shrink: 0;
+    }
+
+    .ep-status-pill.watched {
+      background: rgba(46, 213, 115, 0.14);
+      border-color: rgba(46, 213, 115, 0.32);
+      color: #5ee694;
+    }
+
+    .ep-progress-wrap {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 4px;
+      background: rgba(255, 255, 255, 0.22);
+      z-index: 4;
+    }
+
+    .ep-progress-fill {
+      height: 100%;
+      background: #ffffff;
+      box-shadow: 0 0 6px rgba(255, 255, 255, 0.8);
+    }
+
+

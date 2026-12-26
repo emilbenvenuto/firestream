@@ -1,0 +1,50 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Syntax & Integrity Check
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Check JavaScript syntax
+        run: |
+          set -euo pipefail
+          while IFS= read -r file; do
+            echo "Checking $file"
+            node --check "$file"
+          done < <(find js functions -type f -name '*.js' | sort)
+
+      - name: Verify required files and asset references
+        run: |
+          set -euo pipefail
+          for req in index.html _headers functions/api/availability.js README.md .gitignore; do
+            test -f "$req" || { echo "Missing required file: $req"; exit 1; }
+          done
+
+          while IFS= read -r ref; do
+            test -f "$ref" || { echo "Broken asset reference in index.html: $ref"; exit 1; }
+          done < <(grep -oE '(src|href)="(js|css)/[^"]+"' index.html | sed -E 's/^(src|href)="([^"]+)"$/\2/')
+
+      - name: Guard against legacy keys and removed files
+        run: |
+          set -euo pipefail
+          if grep -rnE '(omdbapi\.com|supabase\.co|resend\.com|admin\.html)' index.html js/ css/ functions/; then
+            echo "Unexpected legacy reference found!"
+            exit 1
+          fi

@@ -1,0 +1,34 @@
+    :root {
+      --bg-dark: #07080b;
+      --bg-surface: #0e1017;
+      
+      /* Liquid Glass Palette */
+      --glass-base: rgba(255, 255, 255, 0.04);
+      --glass-hover: rgba(255, 255, 255, 0.09);
+      --glass-active: rgba(255, 255, 255, 0.14);
+      --glass-panel: rgba(16, 18, 26, 0.88);
+      
+      --glass-border: rgba(255, 255, 255, 0.10);
+      --glass-border-hover: rgba(255, 255, 255, 0.22);
+      --glass-highlight: rgba(255, 255, 255, 0.25);
+      
+      --glass-shadow: 0 20px 50px -10px rgba(0, 0, 0, 0.75), 0 0 0 1px rgba(255, 255, 255, 0.08);
+
+      --text-main: #f5f6f8;
+      --text-muted: #8b92a5;
+      --text-sub: #5d6475;
+      
+      --silver-accent: #e2e6ed;
+      --gold-star: #e5b958;
+      
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --radius-xl: 26px;
+      --radius-full: 9999px;
+      
+      --blur-strength: blur(28px);
+      --ease-netflix: cubic-bezier(0.16, 1, 0.3, 1);
+      
+      --container-pad: clamp(24px, 4.8vw, 64px);
+    }

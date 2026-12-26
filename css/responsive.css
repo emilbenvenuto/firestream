@@ -1,0 +1,98 @@
+    /* ==========================================================================
+       RESPONSIVE BREAKPOINTS
+       ========================================================================== */
+    @media (max-width: 900px) {
+      .modal-grid { grid-template-columns: 1fr; gap: 24px; }
+      .search-input-box { width: 140px; }
+      .search-input-box:focus { width: 180px; }
+      .footer-top-row { flex-direction: column; align-items: flex-start; }
+      .footer-bottom-row { flex-direction: column; align-items: flex-start; }
+      .ai-matcher-card { grid-template-columns: 1fr; height: auto; max-height: none; }
+      .ai-card-poster-col { min-height: 260px; height: 260px; }
+      .ai-card-info-col { padding: 24px; height: auto; }
+      .ai-card-synopsis { min-height: auto; }
+    }
+
+    @media (max-width: 768px) {
+      .navbar {
+        height: auto;
+        min-height: 64px;
+        flex-wrap: wrap;
+        padding: 10px var(--container-pad);
+        row-gap: 8px;
+        column-gap: 10px;
+      }
+
+      .nav-left {
+        display: contents;
+      }
+
+      .nav-brand {
+        order: 1;
+        font-size: 17px;
+        gap: 8px;
+      }
+
+      .nav-right {
+        order: 2;
+        margin-left: auto;
+        gap: 8px;
+      }
+
+      .nav-main-switch {
+        order: 3;
+        flex: 1 0 100%;
+        justify-content: center;
+        overflow-x: auto;
+        scrollbar-width: none;
+      }
+
+      .nav-main-switch::-webkit-scrollbar {
+        display: none;
+      }
+
+      .nav-tab-btn { padding: 6px 12px; font-size: 12px; }
+      .nav-tab-btn span { display: inline; }
+      .nav-btn > span:not(.nav-badge) { display: none; }
+      .nav-btn { padding: 0 10px; gap: 5px; }
+      .search-input-box { width: 120px; height: 36px; font-size: 12.5px; }
+      .search-input-box:focus { width: 155px; }
+
+      .view-container {
+        padding-top: 124px;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .navbar {
+        padding: 10px 16px;
+      }
+
+      .brand-mark { width: 28px; height: 28px; border-radius: 8px; }
+      .brand-mark svg { width: 15px; height: 15px; }
+      .nav-brand { font-size: 16px; }
+      .search-input-box { width: 108px; padding: 0 28px 0 32px; }
+      .search-input-box:focus { width: 138px; }
+      .search-icon-btn { left: 10px; }
+
+      .hero-billboard { height: 68vh; min-height: 460px; }
+      .hero-title { font-size: 26px; }
+      .hero-synopsis { -webkit-line-clamp: 2; font-size: 12.5px; }
+      .btn-liquid-primary, .btn-liquid-secondary { height: 42px; padding: 0 18px; font-size: 13px; }
+      .view-header { flex-wrap: wrap; }
+
+      .modal-backdrop { padding: 10px; }
+      .modal-hero { height: 230px; }
+      .modal-hero-content { left: 18px; right: 18px; bottom: 16px; }
+      .modal-body { padding: 20px 18px 28px; }
+      .episode-row { flex-wrap: wrap; }
+      .ep-thumb-box { flex: 0 0 100%; max-width: 180px; }
+
+      .ai-matcher-actions-bar { flex-direction: column; width: 100%; }
+      .ai-matcher-actions-bar .btn-ai-pass,
+      .ai-matcher-actions-bar .btn-ai-watch,
+      .ai-matcher-actions-bar .btn-liquid-secondary {
+        width: 100%;
+        justify-content: center;
+      }
+    }
