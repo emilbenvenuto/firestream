@@ -1,4 +1,8 @@
-# FireStream
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset=".github/assets/logo-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset=".github/assets/logo-light.svg" />
+  <img src=".github/assets/logo-dark.svg" alt="FireStream" width="236" height="52" />
+</picture>
 
 Zero-build movie and TV discovery web app powered by TMDB and Cloudflare Pages Functions. No accounts, no backend database, local-first storage.
 
@@ -68,7 +72,15 @@ Runtime settings live in `js/config.js`:
 
 For your own deployment, create a key at [themoviedb.org/settings/api](https://www.themoviedb.org/settings/api) and replace `TMDB_KEY` in `js/config.js`.
 
-## Project Structure
+## Architecture
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset=".github/assets/architecture-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset=".github/assets/architecture-light.svg" />
+  <img src=".github/assets/architecture-dark.svg" alt="FireStream architecture diagram" width="100%" />
+</picture>
+
+<br />
 
 <details>
 <summary>Show file map</summary>
